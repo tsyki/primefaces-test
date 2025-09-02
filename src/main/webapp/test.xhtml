@@ -12,9 +12,25 @@
     </h:head>
     <h:body>
 
-        <h1>#{testView.string}</h1>
         <h:form id="frmTest">
-
+            <p:outputLabel value="Case 1: mask=true + ajax=true (bug occurs when typing date and switching focus)" />
+            <br/>
+            <p:datePicker id = "from1" pattern="yyyy/MM/dd" mask="true">
+                <p:ajax event="change" process="@this @form:to1" update="@this @form:to1" listener="#{testView.onDateChangeFrom}"/>
+            </p:datePicker>
+            <p:datePicker id="to1" pattern="yyyy/MM/dd" mask="true">
+                <p:ajax event="change" process="@this @form:from1" update="@this @form:from1" listener="#{testView.onDateChangeTo}"/>
+            </p:datePicker>
+            <br/>
+            <p:outputLabel value="Case 2: mask=false + ajax=true (works as expected)" />
+            <br/>
+            <p:datePicker id = "from2">
+                <p:ajax event="change" process="@this @form:to2" update="@this @form:to2" listener="#{testView.onDateChangeFrom}"/>
+            </p:datePicker>
+            <p:datePicker id="to2">
+                <p:ajax event="change" process="@this @form:from2" update="@this @form:from2" listener="#{testView.onDateChangeTo}"/>
+            </p:datePicker>
+            <br/>
         </h:form>
 
     </h:body>
